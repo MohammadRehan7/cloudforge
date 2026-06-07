@@ -4,6 +4,7 @@ import com.cloudforge.dto.ProjectRequest;
 import com.cloudforge.entity.Project;
 import com.cloudforge.service.ProjectService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,8 +18,12 @@ public class ProjectController {
 
     @PostMapping
     public Project createProject(
-            @RequestBody ProjectRequest request
+            @RequestBody ProjectRequest request,
+            Authentication authentication
     ) {
+
+        String email =
+                authentication.getName();
 
         Project project =
                 Project.builder()
@@ -29,13 +34,20 @@ public class ProjectController {
                         .build();
 
         return projectService.createProject(
-                project
+                project,
+                email
         );
     }
 
     @GetMapping
-    public List<Project> getProjects() {
-        return projectService.getAllProjects();
+    public List<Project> getProjects(
+            Authentication authentication
+    ) {
+
+        return projectService
+                .getProjectsByUser(
+                        authentication.getName()
+                );
     }
 
     @GetMapping("/{id}")

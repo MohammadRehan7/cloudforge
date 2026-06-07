@@ -1,14 +1,31 @@
 package com.cloudforge.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.cloudforge.entity.User;
+import com.cloudforge.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
+@RequestMapping("/api/user")
+@RequiredArgsConstructor
 public class UserController {
 
-    @GetMapping("/api/user/profile")
-    public String profile() {
+    private final UserRepository userRepository;
 
-        return "Protected Profile Endpoint";
+    @GetMapping("/me")
+    public User getCurrentUser(
+            Authentication authentication
+    ) {
+
+        return userRepository
+                .findByEmail(
+                        authentication.getName()
+                )
+                .orElseThrow(
+                        () -> new RuntimeException(
+                                "User not found"
+                        )
+                );
     }
 }

@@ -1,7 +1,9 @@
 package com.cloudforge.service;
 
 import com.cloudforge.entity.Project;
+import com.cloudforge.entity.User;
 import com.cloudforge.repository.ProjectRepository;
+import com.cloudforge.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -13,20 +15,38 @@ public class ProjectService {
 
     private final ProjectRepository projectRepository;
 
+    private final UserRepository userRepository;
+
     public Project createProject(
-            Project project
+            Project project,
+            String email
     ) {
+
+        User user = userRepository
+                .findByEmail(email)
+                .orElseThrow(
+                        () -> new RuntimeException(
+                                "User not found"
+                        )
+                );
+
+        project.setOwner(user);
+
         return projectRepository.save(project);
     }
 
-    public List<Project> getAllProjects() {
-        return projectRepository.findAll();
+    public List<Project> getProjectsByUser(
+            String email
+    ) {
+        return projectRepository
+                .findByOwnerEmail(email);
     }
 
     public Project getProjectById(
             String id
     ) {
-        return projectRepository.findById(id)
+        return projectRepository
+                .findById(id)
                 .orElseThrow(
                         () -> new RuntimeException(
                                 "Project not found"
