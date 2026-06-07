@@ -1,6 +1,7 @@
 package com.cloudforge.entity;
 
 import jakarta.persistence.*;
+import java.util.List;
 import lombok.*;
 
 @Entity
@@ -22,4 +23,6 @@ public class User {
     private String email;
 
     private String password;
+    @OneToMany(mappedBy = "owner")
+    private List<Project> projects;
 }
