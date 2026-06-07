@@ -3,6 +3,9 @@ package com.cloudforge.entity;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import java.util.List;
+
 
 @Entity
 @Table(name = "projects")
@@ -25,4 +28,7 @@ public class Project {
     @JoinColumn(name = "user_id")
     @JsonIgnoreProperties("projects")
     private User owner;
+    @JsonIgnore
+    @OneToMany(mappedBy = "project")
+    private List<Task> tasks;
 }

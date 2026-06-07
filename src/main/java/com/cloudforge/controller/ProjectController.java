@@ -57,6 +57,26 @@ public class ProjectController {
         return projectService.getProjectById(id);
     }
 
+    @PutMapping("/{id}")
+    public Project updateProject(
+            @PathVariable String id,
+            @RequestBody ProjectRequest request
+    ) {
+
+        Project project =
+                Project.builder()
+                        .name(request.getName())
+                        .description(
+                                request.getDescription()
+                        )
+                        .build();
+
+        return projectService.updateProject(
+                id,
+                project
+        );
+    }
+
     @DeleteMapping("/{id}")
     public void deleteProject(
             @PathVariable String id

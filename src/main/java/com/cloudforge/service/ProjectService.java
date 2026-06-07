@@ -54,6 +54,33 @@ public class ProjectService {
                 );
     }
 
+    public Project updateProject(
+            String id,
+            Project updatedProject
+    ) {
+
+        Project project =
+                projectRepository
+                        .findById(id)
+                        .orElseThrow(
+                                () -> new RuntimeException(
+                                        "Project not found"
+                                )
+                        );
+
+        project.setName(
+                updatedProject.getName()
+        );
+
+        project.setDescription(
+                updatedProject.getDescription()
+        );
+
+        return projectRepository.save(
+                project
+        );
+    }
+
     public void deleteProject(
             String id
     ) {
