@@ -2,6 +2,7 @@ package com.cloudforge.service;
 
 import com.cloudforge.entity.User;
 import com.cloudforge.repository.UserRepository;
+import com.cloudforge.security.JwtUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -13,6 +14,8 @@ public class UserService {
     private final UserRepository userRepository;
 
     private final PasswordEncoder passwordEncoder;
+
+    private final JwtUtil jwtUtil;
 
     public User register(User user){
 
@@ -54,6 +57,8 @@ public class UserService {
             );
         }
 
-        return "Login Successful";
+        return jwtUtil.generateToken(
+                user.getEmail()
+        );
     }
 }

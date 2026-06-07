@@ -1,7 +1,7 @@
 package com.cloudforge.controller;
 
-import com.cloudforge.dto.LoginRequest;
 import com.cloudforge.dto.AuthResponse;
+import com.cloudforge.dto.LoginRequest;
 import com.cloudforge.dto.RegisterRequest;
 import com.cloudforge.entity.User;
 import com.cloudforge.service.UserService;
@@ -34,12 +34,14 @@ public class AuthController {
             @RequestBody LoginRequest request
     ){
 
-        String response =
+        String token =
                 userService.login(
                         request.getEmail(),
                         request.getPassword()
                 );
 
-        return new AuthResponse(response);
+        return new AuthResponse(
+                token
+        );
     }
 }
